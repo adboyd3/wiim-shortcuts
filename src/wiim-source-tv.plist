@@ -12,7 +12,7 @@
 				<key>ShowWhenRun</key>
 				<false/>
 				<key>command</key>
-				<string>curl -k -s -o /dev/null "https://AMP-IP/httpapi.asp?command=setPlayerCmd:switchmode:HDMI"</string>
+				<string>curl -k -s -o /dev/null "https://YOUR-WIIM-NAME.local/httpapi.asp?command=setPlayerCmd:switchmode:HDMI"</string>
 				<key>openWindow</key>
 				<string>close</string>
 			</dict>

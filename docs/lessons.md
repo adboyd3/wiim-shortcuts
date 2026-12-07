@@ -3,8 +3,8 @@
 Updated 2026-12-06.
 
 ## Device
-- WiiM Amp at AMP-IP (replace with your amp's IP). Reserve this IP in the router's DHCP settings; the shortcuts have it hard-coded.
-- HTTP API: `https://AMP-IP/httpapi.asp?command=...`. HTTPS only (port 80 closed).
+- Address the amp by its mDNS name, `<device-name>.local` (the name from the WiiM Home app, spaces → hyphens). It survives IP changes and works with `curl -k`, because the certificate check is skipped. A fixed IP plus a DHCP reservation also works.
+- HTTP API: `https://YOUR-WIIM-NAME.local/httpapi.asp?command=...`. HTTPS only (port 80 closed).
 - Switch to HDMI eARC: `setPlayerCmd:switchmode:HDMI` → returns `OK`. `getPlayerStatus` reports `mode` 49 when on HDMI (mode 1 = streaming).
 - Each input keeps its own volume (53 on streaming dropped to 29 on HDMI).
 

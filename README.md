@@ -11,7 +11,7 @@ WiiM devices have a local HTTP API (`https://<ip>/httpapi.asp?command=...`), but
 [a-Shell mini](https://github.com/holzschu/a-shell) (free on the App Store) adds an "Execute Command" action to Shortcuts. It runs inside an app extension, so the app stays closed, and its `curl` accepts `-k` to skip certificate checks:
 
 ```
-curl -k -s -o /dev/null "https://<amp-ip>/httpapi.asp?command=setPlayerCmd:switchmode:HDMI"
+curl -k -s -o /dev/null "https://YOUR-WIIM-NAME.local/httpapi.asp?command=setPlayerCmd:switchmode:HDMI"
 ```
 
 No relay server and no always-on computer: the phone talks to the amp directly.
@@ -19,11 +19,15 @@ No relay server and no always-on computer: the phone talks to the amp directly.
 ## Setup
 
 1. Install **a-Shell mini** on the iPhone.
-2. Open a-Shell mini and run the curl command above once, with your amp's IP. Tap **Allow** on the Local Network prompt. If you skip this, the shortcut fails with curl exit code 7.
-3. Import [dist/WiiM Source TV.shortcut](dist/WiiM%20Source%20TV.shortcut). Open it and replace `AMP-IP` in the command with your amp's IP (shown in the WiiM Home app under device settings, or your router).
+2. Open a-Shell mini and run the curl command above once, with your amp's name in place of `YOUR-WIIM-NAME`. Tap **Allow** on the Local Network prompt. If you skip this, the shortcut fails with curl exit code 7.
+3. Import [dist/WiiM Source TV.shortcut](dist/WiiM%20Source%20TV.shortcut). Open it and replace `YOUR-WIIM-NAME` in the command with your amp's name.
 4. Add it to Control Center: edit → Add a Control → Shortcut.
 
-Reserve the amp's IP in your router's DHCP settings so it doesn't change.
+### Finding the name
+
+The amp announces itself on the local network as `<device name>.local`, the name set in the WiiM Home app. Spaces become hyphens: "Living Room" → `Living-Room.local`. Using the name instead of the IP means the shortcut keeps working if the router assigns the amp a new IP. To check it from a Mac: `ping -c1 YOUR-WIIM-NAME.local`.
+
+If the name doesn't resolve on your network, use the amp's IP instead (shown in the WiiM Home app or your router) and reserve that IP in the router's DHCP settings.
 
 ## Building from source
 
